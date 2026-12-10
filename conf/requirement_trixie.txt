@@ -6,9 +6,11 @@
 #
 alembic==1.20.1
     # via flask-migrate
-annotated-doc==0.0.5
+annotated-doc==0.0.7
     # via typer
-authlib==1.9.2
+annotated-types==0.8.0
+    # via pydantic
+authlib==1.9.11
     # via pgadmin4
 azure-common==1.1.28
     # via azure-mgmt-subscription
@@ -17,7 +19,7 @@ azure-core==1.41.0
     #   azure-identity
     #   azure-mgmt-core
     #   msrest
-azure-identity==1.26.0
+azure-identity==1.27.1
     # via pgadmin4
 azure-mgmt-core==1.6.0
     # via
@@ -30,11 +32,11 @@ azure-mgmt-resource==25.0.0
     # via pgadmin4
 azure-mgmt-subscription==3.1.1
     # via pgadmin4
-babel==2.18.0
+babel==2.19.0
     # via flask-babel
-backports-zstd==1.8.0
+backports-zstd==1.8.1
     # via flask-compress
-bcrypt==5.0.0
+bcrypt==5.1.0
     # via
     #   paramiko
     #   pgadmin4
@@ -46,15 +48,15 @@ blinker==1.9.0
     #   flask-mail
     #   flask-principal
     #   flask-socketio
-boto3==1.43.123
+boto3==1.44.23
     # via pgadmin4
-botocore==1.43.123
+botocore==1.44.23
     # via
     #   boto3
     #   s3transfer
 brotli==1.2.1
     # via flask-compress
-certifi==2026.10.23
+certifi==2026.11.20
     # via
     #   msrest
     #   pgadmin4
@@ -63,9 +65,9 @@ cffi==2.1.1
     # via
     #   cryptography
     #   pynacl
-charset-normalizer==3.5.2
+charset-normalizer==3.5.3
     # via requests
-click==8.5.0
+click==8.5.1
     # via
     #   flask
     #   flask-socketio
@@ -80,9 +82,9 @@ cryptography==50.0.2
     #   pgadmin4
     #   pyjwt
     #   secretstorage
-dnspython==2.9.1
+dnspython==2.9.2
     # via email-validator
-email-validator==2.3.0
+email-validator==2.4.0
     # via flask-security-too
 flask==3.1.3
     # via
@@ -114,7 +116,7 @@ flask-paranoid==0.3.0
     # via pgadmin4
 flask-principal==0.4.0
     # via flask-security-too
-flask-security-too==5.8.3
+flask-security-too==5.8.4
     # via pgadmin4
 flask-socketio==5.7.2
     # via pgadmin4
@@ -126,11 +128,11 @@ flask-wtf==1.3.0
     # via
     #   flask-security-too
     #   pgadmin4
-google-api-core==2.43.2
+google-api-core==2.46.1
     # via google-api-python-client
-google-api-python-client==2.201.0
+google-api-python-client==2.204.1
     # via pgadmin4
-google-auth==2.62.0
+google-auth==2.63.5
     # via
     #   google-api-core
     #   google-api-python-client
@@ -142,7 +144,7 @@ google-auth-oauthlib==1.5.0
     # via pgadmin4
 googleapis-common-protos==1.76.0
     # via google-api-core
-gunicorn==26.2.0
+gunicorn==27.0.1
     # via -r /tmp/pgadmin_py_3.13.5/requirements.in
 h11==0.16.0
     # via wsproto
@@ -150,10 +152,12 @@ httplib2==0.32.1
     # via
     #   google-api-python-client
     #   google-auth-httplib2
-idna==3.20
+idna==3.21
     # via
     #   email-validator
     #   requests
+invoke==3.0.3
+    # via paramiko
 isodate==0.7.2
     # via
     #   azure-mgmt-resource
@@ -181,7 +185,7 @@ jmespath==1.1.0
     # via
     #   boto3
     #   botocore
-joserfc==1.7.7
+joserfc==1.8.0
     # via authlib
 jsonformatter==0.3.4
     # via pgadmin4
@@ -191,11 +195,11 @@ ldap3==2.9.1
     # via pgadmin4
 libgravatar==1.0.4
     # via pgadmin4
-libpass==1.9.4
+libpass==1.9.6
     # via flask-security-too
 mako==1.4.3
     # via alembic
-markdown-it-py==4.2.0
+markdown-it-py==4.3.0
     # via rich
 markupsafe==3.0.4
     # via
@@ -211,7 +215,7 @@ more-itertools==11.2.1
     # via
     #   jaraco-classes
     #   jaraco-functools
-msal==1.39.0
+msal==1.40.0
     # via
     #   azure-identity
     #   msal-extensions
@@ -223,28 +227,30 @@ msrest==0.7.1
     #   azure-mgmt-subscription
 oauthlib==4.0.1
     # via requests-oauthlib
-opentelemetry-api==1.45.2
+opentelemetry-api==1.46.1
     # via google-api-core
-paramiko==3.5.1
+paramiko==5.1.0
     # via
     #   pgadmin4
     #   sshtunnel
-pgadmin4==9.19
+passlib==1.9.6
+    # via libpass
+pgadmin4==9.20
     # via -r /tmp/pgadmin_py_3.13.5/requirements.in
 pillow==13.0.0
     # via qrcode
 proto-plus==1.29.0
     # via google-api-core
-protobuf==7.36.2
+protobuf==7.37.0
     # via
     #   google-api-core
     #   googleapis-common-protos
     #   proto-plus
 psutil==7.2.2
     # via pgadmin4
-psycopg[binary]==3.3.6
+psycopg[binary]==3.3.9
     # via pgadmin4
-psycopg-binary==3.3.6
+psycopg-binary==3.3.9
     # via psycopg
 pyasn1==0.6.5
     # via
@@ -254,6 +260,10 @@ pyasn1-modules==0.4.2
     # via google-auth
 pycparser==3.12
     # via cffi
+pydantic==2.14.4
+    # via typer
+pydantic-core==2.50.5
+    # via pydantic
 pygments==2.21.0
     # via rich
 pyjwt[crypto]==2.15.1
@@ -262,7 +272,7 @@ pyjwt[crypto]==2.15.1
     #   pyjwt
 pynacl==1.6.2
     # via paramiko
-pyotp==2.10.0
+pyotp==2.12.5
     # via pgadmin4
 pyparsing==3.3.3
     # via httplib2
@@ -270,9 +280,9 @@ python-dateutil==2.9.0.post0
     # via
     #   botocore
     #   pgadmin4
-python-engineio==4.15.1
+python-engineio==4.15.2
     # via python-socketio
-python-socketio==5.18.0
+python-socketio==5.19.0
     # via flask-socketio
 pytz==2026.6
     # via
@@ -303,7 +313,7 @@ simple-websocket==1.1.0
     # via python-engineio
 six==1.17.0
     # via python-dateutil
-sqlalchemy==2.1.6
+sqlalchemy==2.1.10
     # via
     #   alembic
     #   flask-sqlalchemy
@@ -312,7 +322,7 @@ sqlparse==0.6.1
     # via pgadmin4
 sshtunnel==0.5.1
     # via pgadmin4
-typer==0.27.3
+typer==0.29.3
     # via pgadmin4
 typing-extensions==4.16.0
     # via
@@ -322,7 +332,12 @@ typing-extensions==4.16.0
     #   azure-mgmt-rdbms
     #   azure-mgmt-resource
     #   opentelemetry-api
+    #   pydantic
+    #   pydantic-core
     #   sqlalchemy
+    #   typing-inspection
+typing-inspection==0.4.5
+    # via pydantic
 ua-parser==1.0.2
     # via user-agents
 ua-parser-builtins==202610
@@ -344,7 +359,7 @@ werkzeug==3.1.9
     #   pgadmin4
 wsproto==1.3.2
     # via simple-websocket
-wtforms==3.2.2
+wtforms==3.3.2
     # via
     #   flask-security-too
     #   flask-wtf
