@@ -30,7 +30,9 @@ install_source() {
         ynh_safe_rm "$install_dir"/venv/share
         ynh_safe_rm "$install_dir"/venv/pyvenv.cfg
     fi
-
+    # Cleanup old psycopg_c dep if present
+    ynh_safe_rm "$install_dir/venv/lib/python$python_version/site-packages/psycopg_c"
+    ynh_safe_rm "$install_dir/venv/lib/python$python_version/site-packages/psycopg_c-"*".dist-info"
 
     # Install virtualenv if it don't exist
     test -e "$install_dir"/venv/bin/python3 || python3 -m venv "$install_dir"/venv
@@ -39,6 +41,12 @@ install_source() {
     pip="$install_dir"/venv/bin/pip
     $pip install --upgrade 'pip<24.1' wheel
     $pip install --upgrade -r "$YNH_APP_BASEDIR/conf/requirement_$(lsb_release --codename --short).txt"
+
+    # Workaround about issue https://github.com/YunoHost-Apps/pgadmin_ynh/issues/93
+    if  [ ! -e "$install_dir/venv/lib/python$python_version/site-packages/passlib" ]; then
+        passlib_dep="$(grep '^passlib==' "$YNH_APP_BASEDIR/conf/requirement_$(lsb_release --codename --short).txt")"
+        $pip install --force-reinstall --no-deps "$passlib_dep"
+    fi
 
     # Apply patchs if needed
     # Note that we put patch into scripts dir because /source are not stored and can't be used on restore
